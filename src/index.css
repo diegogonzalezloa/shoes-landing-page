@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-dark: #333533;
+    --color-mintLeaf: #52b788;
+    --color-darkOrange: #f48c06;
+
+    --breakpoint-3xl: 120rem;
+}
+
+@layer base {
+    h3 {
+        font-size: clamp(1rem, 1.5625vw, 1.3rem);
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .shoes * {
+        transition: all 0.2s ease-in-out !important;
+    }
+
+    .shoes:hover > div {
+        transform: scale(106%);
+    }
+
+    .shoes:hover img {
+        bottom: 16% !important;
+    }
+
+    .input-search {
+        transition: border 500ms ease-in-out !important;
+    }
+
+    .input-search::placeholder {
+        transition: color 500ms ease-in-out !important;
+    }
+
+    .unselectable {
+        -webkit-touch-callout: none; /* iOS Safari */
+        -webkit-user-select: none; /* Safari */
+        -khtml-user-select: none; /* Konqueror HTML */
+        -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* Internet Explorer/Edge */
+        user-select: none; /* Standard */
+        pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        /* Styles for desktop/laptop */
+        .add-to-cart {
+            opacity: 40%;
+            transition: none !important;
+        }
+
+        .add-to-cart:hover {
+            opacity: 100%;
+        }
+    }
+}
